@@ -8,14 +8,11 @@ use Mcustiel\Phiremock\Domain\Options\Priority;
 use Mcustiel\Phiremock\Domain\Options\ScenarioName;
 use Mcustiel\Phiremock\Domain\Response;
 use Mcustiel\Phiremock\Domain\Version;
+use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\MockObject\MockObject;
 use PHPUnit\Framework\TestCase;
 
-/**
- * @covers \Mcustiel\Phiremock\Domain\Expectation
- *
- * @internal
- */
+#[CoversClass(Expectation::class)]
 class ExpectationTest extends TestCase
 {
     /** @var Conditions|MockObject */
