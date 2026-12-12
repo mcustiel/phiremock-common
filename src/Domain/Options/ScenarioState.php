@@ -50,14 +50,14 @@ class ScenarioState
      *
      * @return bool
      */
-    public function equals($other)
+    public function equals(self $other): bool
     {
         return $other->asString() === $this->asString();
     }
 
     private function ensureNotEmpty($state)
     {
-        if (empty($state)) {
+        if ('' === $state) {
             throw new \InvalidArgumentException('Scenario state can not be empty');
         }
     }

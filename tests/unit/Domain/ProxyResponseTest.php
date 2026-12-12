@@ -7,15 +7,13 @@ use Mcustiel\Phiremock\Domain\Options\Delay;
 use Mcustiel\Phiremock\Domain\Options\ScenarioState;
 use Mcustiel\Phiremock\Domain\ProxyResponse;
 use Mcustiel\Phiremock\Domain\Response;
+use PHPUnit\Framework\Attributes\CoversClass;
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\MockObject\MockObject;
 use PHPUnit\Framework\TestCase;
 
-/**
- * @covers \Mcustiel\Phiremock\Domain\ProxyResponse
- * @covers \Mcustiel\Phiremock\Domain\Response
- *
- * @internal
- */
+#[CoversClass(ProxyResponse::class)]
+#[CoversClass(Response::class)]
 class ProxyResponseTest extends TestCase
 {
     /** @var MockObject|Uri */
@@ -35,13 +33,10 @@ class ProxyResponseTest extends TestCase
         $this->scenarioState = $this->createMock(ScenarioState::class);
     }
 
-    /** @dataProvider creationDataProvider */
+    #[DataProvider('creationDataProvider')]
     public function testReturnsCreationData($delay, $scenarioState): void
     {
-        $testCase = new /**
-         * @coversNothing
-         */
-        class('dummy') extends TestCase {
+        $testCase = new class('dummy') extends TestCase {
             public function dummy(): void {}
         };
         $uri = $testCase->createMock(Uri::class);
@@ -54,10 +49,7 @@ class ProxyResponseTest extends TestCase
 
     public static function creationDataProvider(): array
     {
-        $testCase = new /**
-         * @coversNothing
-         */
-        class('dummy') extends TestCase {
+        $testCase = new class('dummy') extends TestCase {
             public function dummy(): void {}
         };
         $delay = $testCase->createMock(Delay::class);
@@ -91,8 +83,9 @@ class ProxyResponseTest extends TestCase
 
     public function testIsHttpResponse(): void
     {
-        $response = static::getResponseInstance();
+        $response = $this->getResponseInstance();
         $this->assertFalse($response->isHttpResponse());
+        $this->assertTrue($response->isProxyResponse());
     }
 
     public function testReturnsUrlCorrectly(): void
