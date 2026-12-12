@@ -3,15 +3,15 @@
 	"scenarioName": "potato",
 	"on": {
 		"scenarioStateIs": "Scenario.START",
-		"request": {
-			"method": "GET",
-			"url": {
-				"isEqualTo": "/some/thing"
-			},
-			"headers": {
-				"Content-Type": {
-					"isEqualTo": "text/plain"
-				}
+		"method": {
+			"isSameString": "GET"
+		},
+		"url": {
+			"isEqualTo": "/some/thing"
+		},
+		"headers": {
+			"Content-Type": {
+				"isEqualTo": "text/plain"
 			}
 		}
 	},
@@ -25,5 +25,5 @@
 			}
 		}
 	},
-	"priority": 1	
+	"priority": 1
 }

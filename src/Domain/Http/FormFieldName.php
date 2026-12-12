@@ -26,7 +26,7 @@ class FormFieldName
     private function ensureIsNotEmpty(string $fieldName): void
     {
         if ('' === $fieldName) {
-            throw new \InvalidArgumentException('Field name can\t be empty');
+            throw new \InvalidArgumentException('Field name can\'t be empty');
         }
     }
 }

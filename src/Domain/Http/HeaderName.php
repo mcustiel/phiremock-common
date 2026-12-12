@@ -43,7 +43,7 @@ class HeaderName
     private function ensureIsNotEmpty(string $headerName): void
     {
         if ('' === $headerName) {
-            throw new \InvalidArgumentException('Field name can\t be empty');
+            throw new \InvalidArgumentException('Header name can\'t be empty');
         }
     }
 }

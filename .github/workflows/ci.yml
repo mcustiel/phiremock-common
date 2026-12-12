@@ -1,23 +1,26 @@
 name: CI
 
-on: [ push ]
+on: [push]
 
 jobs:
   unit-tests:
     runs-on: ubuntu-latest
     strategy:
       matrix:
-        php-versions: ['8.2', '8.3', '8.4', '8.5' ]
+        php-versions: ['8.3', '8.4', '8.5' ]
     steps:
-      - uses: actions/checkout@v3
+      - uses: actions/checkout@v4
       - uses: php-actions/composer@v6
+        with:
+          php_version: ${{ matrix.php-versions }}
+          php_extensions: "mbstring"
       - uses: php-actions/phpunit@v3
         env:
           XDEBUG_MODE: coverage
         with:
-          version: 11
+          version: 12
           configuration: phpunit.xml
-          php_extensions: "xdebug"
+          php_extensions: "xdebug mbstring"
           php_version: ${{ matrix.php-versions }}
           coverage_clover: "build/coverage.xml"
           test_suffix: Test.php
