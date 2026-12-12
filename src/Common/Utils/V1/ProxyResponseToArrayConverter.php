@@ -28,7 +28,7 @@ class ProxyResponseToArrayConverter extends ResponseToArrayConverter
     {
         /** @var ProxyResponse $response */
         $responseArray = [];
-        $responseArray['url'] = $response->getUri()->asString();
+        $responseArray['proxyTo'] = $response->getUri()->asString();
 
         return array_merge($responseArray, parent::convert($response));
     }

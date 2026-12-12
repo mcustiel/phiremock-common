@@ -73,6 +73,9 @@ class ExpectationToArrayConverter implements ExpectationToArrayConverterInterfac
             // @var \Mcustiel\Phiremock\Domain\ProxyResponse $response
             $expectationArray['response'] = null;
             $expectationArray['proxyTo'] = $response->getUri()->asString();
+            $expectationArray['delayMillis'] = $response->hasDelayMillis()
+                ? $response->getDelayMillis()->asInt()
+                : null;
         }
     }
 

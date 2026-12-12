@@ -38,6 +38,7 @@ class ArrayToExpectationConverter implements ArrayToExpectationConverterInterfac
         'newScenarioState' => null,
         'priority' => null,
         'proxyTo' => null,
+        'delayMillis' => null,
         'request' => null,
         'response' => null,
     ];
