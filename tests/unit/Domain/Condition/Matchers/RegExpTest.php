@@ -19,6 +19,13 @@ class RegExpTest extends TestCase
         self::assertFalse($matcher->matches('post'));
     }
 
+    public function testRegexExecutionErrorDoesNotMatch(): void
+    {
+        $matcher = new RegExp(new Pattern('/./u'));
+
+        self::assertFalse($matcher->matches("\xFF"));
+    }
+
     public function testNonStringSubjectDoesNotMatch(): void
     {
         $matcher = new RegExp(new Pattern('/.*/'));
