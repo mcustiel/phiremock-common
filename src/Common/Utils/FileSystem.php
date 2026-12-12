@@ -27,16 +27,19 @@ class FileSystem
         $tail = [];
 
         $pathArray = explode('/', $existentPath);
-        while (!file_exists($existentPath)) {
+        while ('' !== $existentPath && !file_exists($existentPath)) {
             array_unshift($tail, array_pop($pathArray));
             $existentPath = implode('/', $pathArray);
         }
 
-        return str_replace(
-            \DIRECTORY_SEPARATOR,
-            '/',
-            $existentPath.'/'.implode(\DIRECTORY_SEPARATOR, $tail)
-        );
+        $existentPath = str_replace(\DIRECTORY_SEPARATOR, '/', $existentPath);
+        $tailPath = str_replace(\DIRECTORY_SEPARATOR, '/', implode(\DIRECTORY_SEPARATOR, $tail));
+
+        if ('' === $tailPath) {
+            return $existentPath;
+        }
+
+        return rtrim($existentPath, '/').'/'.$tailPath;
     }
 
     private function normalizePath(string $path): string
