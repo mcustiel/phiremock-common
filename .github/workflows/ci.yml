@@ -1,18 +1,19 @@
 name: CI
 
-on: [ push ]
+on: [push, pull_request]
 
 jobs:
   unit-tests:
     runs-on: ubuntu-latest
     strategy:
       matrix:
-        php-versions: ['8.2', '8.3', '8.4', '8.5' ]
+        php-versions: ['8.3', '8.4', '8.5' ]
     steps:
-      - uses: actions/checkout@v3
+      - uses: actions/checkout@v4
       - uses: php-actions/composer@v6
         with:
-          php_extensions: mbstring
+          php_version: ${{ matrix.php-versions }}
+          php_extensions: "mbstring"
       - uses: php-actions/phpunit@v3
         env:
           XDEBUG_MODE: coverage
