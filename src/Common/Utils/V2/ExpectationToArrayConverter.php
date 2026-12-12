@@ -67,24 +67,6 @@ class ExpectationToArrayConverter extends ExpectationToArrayConverterV1
         return null;
     }
 
-    private function getScenarioState(Expectation $expectation): ?string
-    {
-        if ($expectation->getRequest()->hasScenarioState()) {
-            return $expectation->getRequest()->getScenarioState()->asString();
-        }
-
-        return null;
-    }
-
-    private function getNewScenarioState(Expectation $expectation): ?string
-    {
-        if ($expectation->getResponse()->hasNewScenarioState()) {
-            return $expectation->getResponse()->getNewScenarioState()->asString();
-        }
-
-        return null;
-    }
-
     private function getPriority(Expectation $expectation): int
     {
         if ($expectation->hasPriority()) {
