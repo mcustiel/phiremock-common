@@ -4,13 +4,10 @@ namespace Mcustiel\Phiremock\Tests\Unit\Domain\Condition\Matchers;
 
 use Mcustiel\Phiremock\Domain\Condition\Matchers\Contains;
 use Mcustiel\Phiremock\Domain\Condition\StringValue;
+use PHPUnit\Framework\Attributes\CoversNothing;
 use PHPUnit\Framework\TestCase;
 
-/**
- * @internal
- *
- * @coversNothing
- */
+#[CoversNothing]
 class ContainsTest extends TestCase
 {
     /** @var Contains */
