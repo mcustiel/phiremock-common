@@ -21,9 +21,23 @@ namespace Mcustiel\Phiremock\Domain\Condition;
 
 class Json extends ConditionValue
 {
+    /** @var array|object */
+    private $jsonValue;
+
     public function __construct(string $string)
     {
         parent::__construct($this->getDecodedJson($string));
+        $this->jsonValue = json_decode($string);
+    }
+
+    /**
+     * Returns the decoded JSON preserving objects as stdClass and arrays as PHP arrays.
+     *
+     * @return array|object
+     */
+    public function getJsonValue()
+    {
+        return $this->jsonValue;
     }
 
     public function asString(): string

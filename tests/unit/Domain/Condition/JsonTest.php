@@ -29,6 +29,17 @@ class JsonTest extends TestCase
         ];
     }
 
+    public function testPreservesContainerTypesWhenExposingTheDecodedValue(): void
+    {
+        $object = (new Json('{"items":{}}'))->getJsonValue();
+        self::assertInstanceOf(\stdClass::class, $object);
+        self::assertInstanceOf(\stdClass::class, $object->items);
+
+        $array = (new Json('{"items":[]}'))->getJsonValue();
+        self::assertInstanceOf(\stdClass::class, $array);
+        self::assertIsArray($array->items);
+    }
+
     #[DataProvider('invalidJsonProvider')]
     public function testRejectsInvalidJson(string $json): void
     {
