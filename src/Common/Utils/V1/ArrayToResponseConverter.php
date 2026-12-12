@@ -60,7 +60,7 @@ abstract class ArrayToResponseConverter implements ArrayToResponseConverterInter
 
         $responseArray = $responseArray['response'];
         if (isset($responseArray['delayMillis'])) {
-            return new Delay((int) $responseArray['delayMillis']);
+            return new Delay($responseArray['delayMillis']);
         }
 
         return null;

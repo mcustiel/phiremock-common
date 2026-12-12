@@ -4,37 +4,72 @@ namespace Mcustiel\Phiremock\Tests\Unit\Common\Utils\V1;
 
 use Mcustiel\Phiremock\Common\Utils\V1\Factory as V1Factory;
 use Mcustiel\Phiremock\Common\Utils\V2\ArrayToHttpResponseConverter as V2ArrayToHttpResponseConverter;
+use Mcustiel\Phiremock\Common\Utils\V2\Factory as V2Factory;
 use Mcustiel\Phiremock\Domain\HttpResponse;
 use PHPUnit\Framework\Attributes\CoversClass;
-use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 
 #[CoversClass(V1Factory::class)]
 class ArrayToResponseConverterTest extends TestCase
 {
-    #[DataProvider('numericProvider')]
-    public function testDelayAndPriorityAcceptNumericValuesConsistently(int|string $delay, int|string $priority, int $expectedDelay, int $expectedPriority): void
+    public function testAcceptsIntegerDelayAndPriority(): void
     {
         $expectation = (new V1Factory())->createArrayToExpectationConverter()->convert([
             'request' => ['method' => 'GET'],
-            'response' => ['statusCode' => 200, 'delayMillis' => $delay],
-            'priority' => $priority,
+            'response' => ['statusCode' => 200, 'delayMillis' => 1000],
+            'priority' => 3,
         ]);
 
         self::assertInstanceOf(HttpResponse::class, $expectation->getResponse());
-        self::assertSame($expectedDelay, $expectation->getResponse()->getDelayMillis()->asInt());
-        self::assertSame($expectedPriority, $expectation->getPriority()->asInt());
+        self::assertSame(1000, $expectation->getResponse()->getDelayMillis()->asInt());
+        self::assertSame(3, $expectation->getPriority()->asInt());
     }
 
-    /**
-     * @return array<string, array{int|string, int|string, int, int}>
-     */
-    public static function numericProvider(): array
+    public function testRejectsANonIntegerDelay(): void
     {
-        return [
-            'integers' => [1000, 3, 1000, 3],
-            'numeric strings' => ['1000', '3', 1000, 3],
-        ];
+        $this->expectException(\InvalidArgumentException::class);
+        $this->expectExceptionMessage('Delay must be an integer');
+
+        (new V1Factory())->createArrayToExpectationConverter()->convert([
+            'request' => ['method' => 'GET'],
+            'response' => ['statusCode' => 200, 'delayMillis' => '1000'],
+        ]);
+    }
+
+    public function testRejectsANonIntegerPriority(): void
+    {
+        $this->expectException(\InvalidArgumentException::class);
+        $this->expectExceptionMessage('Priority must be an integer');
+
+        (new V1Factory())->createArrayToExpectationConverter()->convert([
+            'request' => ['method' => 'GET'],
+            'response' => ['statusCode' => 200],
+            'priority' => '3',
+        ]);
+    }
+
+    public function testV2RejectsANonIntegerDelay(): void
+    {
+        $this->expectException(\InvalidArgumentException::class);
+        $this->expectExceptionMessage('Delay must be an integer');
+
+        (new V2ArrayToHttpResponseConverter())->convert([
+            'response' => [],
+            'delayMillis' => '1000',
+        ]);
+    }
+
+    public function testV2RejectsANonIntegerPriority(): void
+    {
+        $this->expectException(\InvalidArgumentException::class);
+        $this->expectExceptionMessage('Priority must be an integer');
+
+        (new V2Factory())->createArrayToExpectationConverter()->convert([
+            'version' => '2',
+            'on' => [],
+            'then' => ['response' => []],
+            'priority' => '3',
+        ]);
     }
 
     public function testExplicitZeroDelayIsPreservedByV1(): void
