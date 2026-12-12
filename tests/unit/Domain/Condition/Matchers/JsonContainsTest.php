@@ -80,6 +80,37 @@ class JsonContainsTest extends TestCase
         self::assertFalse($matcher->matches('{"roles":["admin","viewer"]}'));
     }
 
+    public function testMatchesMatchingJsonContainerTypes(): void
+    {
+        self::assertTrue((new JsonContains(new Json('{"items":[]}')))->matches('{"items":["a"]}'));
+        self::assertTrue((new JsonContains(new Json('{"items":{}}')))->matches('{"items":{"a":1}}'));
+
+        self::assertTrue((new JsonContains(new Json('{"items":[]}')))->matches(['items' => []]));
+        self::assertTrue((new JsonContains(new Json('{"items":{}}')))->matches(['items' => ['a' => 1]]));
+    }
+
+    #[DataProvider('containerTypeMismatchProvider')]
+    public function testDoesNotMatchWhenJsonContainerTypesDiffer(string $configuredJson, string $requestJson): void
+    {
+        $matcher = new JsonContains(new Json($configuredJson));
+
+        self::assertFalse($matcher->matches($requestJson));
+    }
+
+    /**
+     * @return array<string, array{string, string}>
+     */
+    public static function containerTypeMismatchProvider(): array
+    {
+        return [
+            'configured array vs request object' => ['{"items":[]}', '{"items":{}}'],
+            'configured object vs request array' => ['{"items":{}}', '{"items":[]}'],
+            'configured object with numeric key vs request array' => ['{"items":{"0":"admin"}}', '{"items":["admin"]}'],
+            'empty configured object vs request array' => ['{}', '[1,2]'],
+            'empty configured array vs request object' => ['[]', '{}'],
+        ];
+    }
+
     #[DataProvider('typeMismatchedRequestProvider')]
     public function testDoesNotMatchWhenALeafValueHasADifferentTypeOrValue(string $configuredJson, $requestValue): void
     {

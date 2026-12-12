@@ -53,27 +53,6 @@ class ArraysHelper
         return true;
     }
 
-    public static function arrayIsRecursivelyContained(array $array1, array $array2): bool
-    {
-        foreach ($array1 as $key => $value1) {
-            if (!\array_key_exists($key, $array2)) {
-                return false;
-            }
-            if (\is_array($value1) && \is_array($array2[$key])) {
-                if (!self::arrayIsRecursivelyContained($value1, $array2[$key])) {
-                    return false;
-                }
-
-                continue;
-            }
-            if (!self::haveTheSameTypeAndValue($value1, $array2[$key])) {
-                return false;
-            }
-        }
-
-        return true;
-    }
-
     public static function haveTheSameTypeAndValue($value1, $value2): bool
     {
         if (\gettype($value1) !== \gettype($value2)) {

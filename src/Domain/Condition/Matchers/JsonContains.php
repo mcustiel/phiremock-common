@@ -25,25 +25,30 @@ use Mcustiel\Phiremock\Domain\Condition\MatchersEnum;
 
 class JsonContains extends Matcher
 {
+    /** @var array|object */
+    private $configuredValue;
+
     public function __construct(Json $json)
     {
         parent::__construct($json);
+        $this->configuredValue = $json->getJsonValue();
     }
 
     public function matches($value): bool
     {
         if (\is_string($value)) {
             $requestValue = $this->decodeJson($value);
+        } elseif (\is_array($value)) {
+            $requestValue = $this->normalizeJsonContainers($value);
         } else {
-            $requestValue = $value;
-        }
-        $configValue = $this->getCheckValue()->get();
-
-        if (!\is_array($requestValue) || !\is_array($configValue)) {
             return false;
         }
 
-        return ArraysHelper::arrayIsRecursivelyContained($configValue, $requestValue);
+        if (!\is_array($requestValue) && !\is_object($requestValue)) {
+            return false;
+        }
+
+        return $this->contains($this->configuredValue, $requestValue);
     }
 
     public function getName(): string
@@ -51,13 +56,83 @@ class JsonContains extends Matcher
         return MatchersEnum::JSON_CONTAINS;
     }
 
-    private function decodeJson(string $value): ?array
+    /**
+     * @return null|array|object
+     */
+    private function decodeJson(string $value)
     {
-        $decodedValue = json_decode($value, true);
-        if (\JSON_ERROR_NONE !== json_last_error() || !\is_array($decodedValue)) {
+        $decodedValue = json_decode($value);
+        if (\JSON_ERROR_NONE !== json_last_error() || (!\is_array($decodedValue) && !\is_object($decodedValue))) {
             return null;
         }
 
         return $decodedValue;
+    }
+
+    /**
+     * Direct array callers have no JSON container information, so treat associative
+     * PHP arrays as JSON objects and list arrays as JSON arrays.
+     *
+     * @param mixed $value
+     *
+     * @return mixed
+     */
+    private function normalizeJsonContainers($value)
+    {
+        if (!\is_array($value)) {
+            return $value;
+        }
+
+        if (!ArraysHelper::isAssociative($value)) {
+            return array_map([$this, 'normalizeJsonContainers'], $value);
+        }
+
+        $normalized = new \stdClass();
+        foreach ($value as $key => $item) {
+            $normalized->{$key} = $this->normalizeJsonContainers($item);
+        }
+
+        return $normalized;
+    }
+
+    /**
+     * @param mixed $configuredValue
+     * @param mixed $requestValue
+     */
+    private function contains($configuredValue, $requestValue): bool
+    {
+        if ($configuredValue instanceof \stdClass) {
+            if (!$requestValue instanceof \stdClass) {
+                return false;
+            }
+            foreach (get_object_vars($configuredValue) as $key => $value) {
+                if (!property_exists($requestValue, $key)) {
+                    return false;
+                }
+                if (!$this->contains($value, $requestValue->{$key})) {
+                    return false;
+                }
+            }
+
+            return true;
+        }
+
+        if (\is_array($configuredValue)) {
+            if (!\is_array($requestValue)) {
+                return false;
+            }
+            foreach ($configuredValue as $key => $value) {
+                if (!\array_key_exists($key, $requestValue)) {
+                    return false;
+                }
+                if (!$this->contains($value, $requestValue[$key])) {
+                    return false;
+                }
+            }
+
+            return true;
+        }
+
+        return $configuredValue === $requestValue;
     }
 }
