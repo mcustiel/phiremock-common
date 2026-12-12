@@ -18,7 +18,7 @@ jobs:
         env:
           XDEBUG_MODE: coverage
         with:
-          version: 11
+          version: 12
           configuration: phpunit.xml
           php_extensions: "xdebug mbstring"
           php_version: ${{ matrix.php-versions }}
