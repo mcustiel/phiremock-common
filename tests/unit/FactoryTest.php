@@ -7,13 +7,11 @@ use Mcustiel\Phiremock\Common\Utils\ExpectationToArrayConverterLocator;
 use Mcustiel\Phiremock\Common\Utils\V1\Factory as FactoryV1;
 use Mcustiel\Phiremock\Common\Utils\V2\Factory as FactoryV2;
 use Mcustiel\Phiremock\Factory;
+use PHPUnit\Framework\Attributes\CoversNothing;
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 
-/**
- * @internal
- *
- * @coversNothing
- */
+#[CoversNothing]
 class FactoryTest extends TestCase
 {
     /** @var Factory */
@@ -24,7 +22,7 @@ class FactoryTest extends TestCase
         $this->factory = new Factory();
     }
 
-    /** @dataProvider methodAndClassProvider */
+    #[DataProvider('methodAndClassProvider')]
     public function testCreatesObjectsCorrectly($factoryMethod, $expectedClass): void
     {
         $this->assertInstanceOf($expectedClass, $this->factory->{$factoryMethod}());
