@@ -9,15 +9,13 @@ use Mcustiel\Phiremock\Domain\HttpResponse;
 use Mcustiel\Phiremock\Domain\Options\Delay;
 use Mcustiel\Phiremock\Domain\Options\ScenarioState;
 use Mcustiel\Phiremock\Domain\Response;
+use PHPUnit\Framework\Attributes\CoversClass;
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\MockObject\MockObject;
 use PHPUnit\Framework\TestCase;
 
-/**
- * @covers \Mcustiel\Phiremock\Domain\HttpResponse
- * @covers \Mcustiel\Phiremock\Domain\Response
- *
- * @internal
- */
+#[CoversClass(HttpResponse::class)]
+#[CoversClass(Response::class)]
 class HttpResponseTest extends TestCase
 {
     /** @var Delay|MockObject */
@@ -54,7 +52,7 @@ class HttpResponseTest extends TestCase
         $this->assertFalse($response->hasHeaders());
     }
 
-    /** @dataProvider initDataProvider */
+    #[DataProvider('initDataProvider')]
     public function testReturnsHttpResponseCreationData($statusCode, $body, $headers): void
     {
         $response = new HttpResponse($statusCode, $body, $headers);
@@ -65,10 +63,7 @@ class HttpResponseTest extends TestCase
 
     public static function initDataProvider(): array
     {
-        $testCase = new /**
-         * @coversNothing
-         */
-        class('dummy') extends TestCase {
+        $testCase = new class('dummy') extends TestCase {
             public function dummy(): void {}
         };
         $statusCode = $testCase->createMock(StatusCode::class);
@@ -124,13 +119,10 @@ class HttpResponseTest extends TestCase
         $this->assertTrue($response->hasHeaders());
     }
 
-    /** @dataProvider creationDataProvider */
+    #[DataProvider('creationDataProvider')]
     public function testReturnsCreationData($delay, $scenarioState): void
     {
-        $testCase = new /**
-         * @coversNothing
-         */
-        class('dummy') extends TestCase {
+        $testCase = new class('dummy') extends TestCase {
             public function dummy(): void {}
         };
         $statusCode = $testCase->createMock(StatusCode::class);
@@ -144,7 +136,6 @@ class HttpResponseTest extends TestCase
             $delay,
             $scenarioState
         );
-        static::getResponseInstance($delay, $scenarioState);
 
         $this->assertSame($delay, $response->getDelayMillis());
         $this->assertSame($scenarioState, $response->getNewScenarioState());
@@ -152,10 +143,7 @@ class HttpResponseTest extends TestCase
 
     public static function creationDataProvider(): array
     {
-        $testCase = new /**
-         * @coversNothing
-         */
-        class('dummy') extends TestCase {
+        $testCase = new class('dummy') extends TestCase {
             public function dummy(): void {}
         };
         $delay = $testCase->createMock(Delay::class);
