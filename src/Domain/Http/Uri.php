@@ -35,7 +35,7 @@ class Uri
         return $this->uri;
     }
 
-    public function equals($other): bool
+    public function equals(self $other): bool
     {
         return $this->asString() === $other->asString();
     }

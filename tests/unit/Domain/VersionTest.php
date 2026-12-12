@@ -3,16 +3,14 @@
 namespace Mcustiel\Phiremock\Tests\Unit\Domain;
 
 use Mcustiel\Phiremock\Domain\Version;
+use PHPUnit\Framework\Attributes\CoversClass;
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 
-/**
- * @covers \Mcustiel\Phiremock\Domain\Version
- *
- * @internal
- */
+#[CoversClass(Version::class)]
 class VersionTest extends TestCase
 {
-    /** @dataProvider validVersionProvider */
+    #[DataProvider('validVersionProvider')]
     public function testRetrievesValue($versionString): void
     {
         $version = new Version($versionString);
@@ -27,7 +25,7 @@ class VersionTest extends TestCase
         ];
     }
 
-    /** @dataProvider invalidVersionProvider */
+    #[DataProvider('invalidVersionProvider')]
     public function testThrowsExceptionIfVersionIsInvalid($versionString): void
     {
         $this->expectException(\InvalidArgumentException::class);
