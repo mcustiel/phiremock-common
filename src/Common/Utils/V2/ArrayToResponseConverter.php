@@ -59,7 +59,7 @@ abstract class ArrayToResponseConverter implements ArrayToResponseConverterInter
     private function getDelay(array $responseArray): ?Delay
     {
         if (!empty($responseArray['delayMillis'])) {
-            return new Delay($responseArray['delayMillis']);
+            return new Delay((int) $responseArray['delayMillis']);
         }
 
         return null;

@@ -54,6 +54,14 @@ class ArrayToRequestConditionConverter implements ArrayToRequestConditionConvert
         $this->matcherFactory = new MatcherFactory();
     }
 
+    /**
+     * Converts a V1 expectation array into request conditions.
+     *
+     * Note: unlike the V2 converter, which receives the `on` sub-array, this
+     * method expects the whole V1 expectation array: it reads the request
+     * conditions from `$requestArray['request']` and the scenario state from
+     * the top-level `scenarioStateIs` key.
+     */
     public function convert(array $requestArray): Conditions
     {
         $this->ensureNotInvalidOptionsAreProvided($requestArray);
