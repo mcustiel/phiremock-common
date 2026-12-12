@@ -36,6 +36,27 @@ class ProxyResponseConvertTest extends TestCase
         self::assertSame(500, $roundTripped->getDelayMillis()->asInt());
     }
 
+    public function testZeroDelaySurvivesRoundTrip(): void
+    {
+        $factory = new V1Factory();
+        $expectation = new Expectation(
+            new Conditions(),
+            new ProxyResponse(new Uri('http://example.com/path'), new Delay(0)),
+            null,
+            null,
+            new Version('1')
+        );
+
+        $asArray = $factory->createExpectationToArrayConverter()->convert($expectation);
+
+        self::assertSame(0, $asArray['delayMillis']);
+
+        $roundTripped = $factory->createArrayToExpectationConverter()->convert($asArray);
+
+        self::assertTrue($roundTripped->getResponse()->hasDelayMillis());
+        self::assertSame(0, $roundTripped->getResponse()->getDelayMillis()->asInt());
+    }
+
     public function testProxyExpectationRoundTripPreservesDelayAndScenarioState(): void
     {
         $factory = new V1Factory();
