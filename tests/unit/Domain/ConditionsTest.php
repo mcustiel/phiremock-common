@@ -9,14 +9,11 @@ use Mcustiel\Phiremock\Domain\Condition\Conditions\MethodCondition;
 use Mcustiel\Phiremock\Domain\Condition\Conditions\UrlCondition;
 use Mcustiel\Phiremock\Domain\Conditions;
 use Mcustiel\Phiremock\Domain\Options\ScenarioState;
+use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\MockObject\MockObject;
 use PHPUnit\Framework\TestCase;
 
-/**
- * @covers \Mcustiel\Phiremock\Domain\Conditions
- *
- * @internal
- */
+#[CoversClass(Conditions::class)]
 class ConditionsTest extends TestCase
 {
     /** @var MethodCondition|MockObject */
