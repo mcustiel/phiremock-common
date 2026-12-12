@@ -44,6 +44,9 @@ class MatcherFactory
 
             case MatchersEnum::SAME_STRING:
                 return self::sameString($value);
+
+            case MatchersEnum::JSON_CONTAINS:
+                return self::jsonContains($value);
         }
 
         throw new \InvalidArgumentException('Invalid condition matcher specified: '.$identifier);
@@ -67,6 +70,11 @@ class MatcherFactory
     public static function jsonEquals($value): JsonEquals
     {
         return new JsonEquals(new Json($value));
+    }
+
+    public static function jsonContains($value): JsonContains
+    {
+        return new JsonContains(new Json($value));
     }
 
     /**

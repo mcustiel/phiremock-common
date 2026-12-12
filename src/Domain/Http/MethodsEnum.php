@@ -30,6 +30,7 @@ class MethodsEnum
     public const OPTIONS = 'OPTIONS';
     public const PATCH = 'PATCH';
     public const LINK = 'LINK';
+    public const QUERY = 'QUERY';
 
     private const VALID_METHODS = [
         self::GET,
@@ -41,6 +42,7 @@ class MethodsEnum
         self::OPTIONS,
         self::HEAD,
         self::LINK,
+        self::QUERY,
     ];
 
     public static function isValid(string $method): bool

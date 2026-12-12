@@ -46,18 +46,18 @@ class ArrayToHttpResponseConverter extends ArrayToResponseConverter // extends A
         ?Delay $delay,
         ?ScenarioState $newScenarioState
     ): Response {
-        $response = $responseArray['response'];
-
         if (!isset($responseArray['response'])) {
             $responseArray['response'] = [];
         }
 
-        if (!\is_array($responseArray['response'])) {
-            throw new \Exception('Invalid response definition: '.var_export($responseArray['response'], true));
+        $response = $responseArray['response'];
+
+        if (!\is_array($response)) {
+            throw new \Exception('Invalid response definition: '.var_export($response, true));
         }
 
         $this->ensureNotInvalidOptionsAreProvided(
-            $responseArray['response'],
+            $response,
             self::ALLOWED_OPTIONS
         );
         if (!isset($response['statusCode'])) {

@@ -26,6 +26,7 @@ class MatchersEnum
     public const SAME_STRING = 'isSameString';
     public const CONTAINS = 'contains';
     public const SAME_JSON = 'isSameJsonObject';
+    public const JSON_CONTAINS = 'jsonContains';
 
     private const VALID_MATCHERS = [
         self::CONTAINS,
@@ -33,6 +34,7 @@ class MatchersEnum
         self::MATCHES,
         self::SAME_JSON,
         self::SAME_STRING,
+        self::JSON_CONTAINS,
     ];
 
     /**

@@ -21,9 +21,23 @@ namespace Mcustiel\Phiremock\Domain\Condition;
 
 class Json extends ConditionValue
 {
+    /** @var array|object */
+    private $jsonValue;
+
     public function __construct(string $string)
     {
         parent::__construct($this->getDecodedJson($string));
+        $this->jsonValue = json_decode($string);
+    }
+
+    /**
+     * Returns the decoded JSON preserving objects as stdClass and arrays as PHP arrays.
+     *
+     * @return array|object
+     */
+    public function getJsonValue()
+    {
+        return $this->jsonValue;
     }
 
     public function asString(): string
@@ -39,6 +53,10 @@ class Json extends ConditionValue
         $decodedJson = json_decode($string, true);
         if (\JSON_ERROR_NONE !== json_last_error()) {
             throw new \InvalidArgumentException(sprintf('Invalid json: %s. Parsing error: %s', $string, json_last_error_msg()));
+        }
+
+        if (!\is_array($decodedJson)) {
+            throw new \InvalidArgumentException(sprintf('Invalid json: %s. Expected a JSON object or array, got %s.', $string, \gettype($decodedJson)));
         }
 
         return $decodedJson;

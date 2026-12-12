@@ -6,6 +6,7 @@ use Mcustiel\Phiremock\Domain\Condition\ConditionValue;
 use Mcustiel\Phiremock\Domain\Condition\Matchers\CaseInsensitiveEquals;
 use Mcustiel\Phiremock\Domain\Condition\Matchers\Contains;
 use Mcustiel\Phiremock\Domain\Condition\Matchers\Equals;
+use Mcustiel\Phiremock\Domain\Condition\Matchers\JsonContains;
 use Mcustiel\Phiremock\Domain\Condition\Matchers\JsonEquals;
 use Mcustiel\Phiremock\Domain\Condition\Matchers\MatcherFactory;
 use Mcustiel\Phiremock\Domain\Condition\Matchers\RegExp;
@@ -50,6 +51,8 @@ class MatcherSemanticsTest extends TestCase
         self::assertTrue($matcher->matches(['a' => 1, 'b' => ['c' => 2]]));
         self::assertFalse($matcher->matches('{"a":1,"b":{"c":3}}'));
         self::assertFalse($matcher->matches('{"a":1}'));
+        self::assertFalse($matcher->matches('{"a":"1","b":{"c":2}}'));
+        self::assertFalse($matcher->matches('{"a":1,"b":{"c":2,"d":3}}'));
     }
 
     public function testFactoryCreatesTheExpectedMatchers(): void
@@ -61,6 +64,7 @@ class MatcherSemanticsTest extends TestCase
         self::assertInstanceOf(RegExp::class, $factory->createFrom(MatchersEnum::MATCHES, '/x/'));
         self::assertInstanceOf(JsonEquals::class, $factory->createFrom(MatchersEnum::SAME_JSON, '{"a":1}'));
         self::assertInstanceOf(CaseInsensitiveEquals::class, $factory->createFrom(MatchersEnum::SAME_STRING, 'x'));
+        self::assertInstanceOf(JsonContains::class, $factory->createFrom('jsonContains', '{"a":1}'));
     }
 
     public function testFactoryRejectsAnUnknownMatcher(): void

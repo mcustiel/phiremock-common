@@ -26,6 +26,7 @@ class MethodsEnumTest extends TestCase
             'lower case' => ['get'],
             'mixed case' => ['Post'],
             'link' => ['LINK'],
+            'query' => ['QUERY'],
         ];
     }
 
