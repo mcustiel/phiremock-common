@@ -26,6 +26,11 @@ class MatcherSemanticsTest extends TestCase
         self::assertTrue($matcher->matches('value'));
         self::assertFalse($matcher->matches('other'));
         self::assertFalse($matcher->matches(1));
+
+        // Strict comparison: 1 and '1' are distinct, although loose == would match them.
+        $numericMatcher = new Equals(new ConditionValue(1));
+        self::assertTrue($numericMatcher->matches(1));
+        self::assertFalse($numericMatcher->matches('1'));
     }
 
     public function testSameStringIsCaseInsensitive(): void

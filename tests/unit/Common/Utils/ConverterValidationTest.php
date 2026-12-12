@@ -12,6 +12,7 @@ class ConverterValidationTest extends TestCase
     public function testV1RejectsUnknownOptions(): void
     {
         $this->expectException(\Exception::class);
+        $this->expectExceptionMessage('Unknown expectation options');
 
         $this->convert(['unknown' => true]);
     }
@@ -27,6 +28,7 @@ class ConverterValidationTest extends TestCase
     public function testV1RejectsANonArrayResponse(): void
     {
         $this->expectException(\InvalidArgumentException::class);
+        $this->expectExceptionMessage('Invalid response definition');
 
         $this->convert(['request' => ['method' => 'GET'], 'response' => 'invalid']);
     }
@@ -34,6 +36,7 @@ class ConverterValidationTest extends TestCase
     public function testRejectsAnUnsupportedVersion(): void
     {
         $this->expectException(\Exception::class);
+        $this->expectExceptionMessage('Unimplemented configuration version: 3');
 
         (new Factory())->createArrayToExpectationConverterLocator()->locate(['version' => '3']);
     }
@@ -41,6 +44,7 @@ class ConverterValidationTest extends TestCase
     public function testV2RejectsUnknownOptions(): void
     {
         $this->expectException(\Exception::class);
+        $this->expectExceptionMessage('Unknown expectation options');
 
         $this->convert(['version' => '2', 'unknown' => true]);
     }
