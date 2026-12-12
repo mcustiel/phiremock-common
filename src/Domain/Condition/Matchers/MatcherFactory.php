@@ -69,6 +69,9 @@ class MatcherFactory
         return new JsonEquals(new Json($value));
     }
 
+    /**
+     * `isSameString` is intentionally case-insensitive.
+     */
     public static function sameString($value): CaseInsensitiveEquals
     {
         return new CaseInsensitiveEquals(new StringValue($value));
