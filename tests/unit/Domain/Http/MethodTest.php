@@ -47,6 +47,7 @@ class MethodTest extends TestCase
             'patch' => ['patch', 'patch'],
             'head' => ['head', 'head'],
             'link' => ['link', 'link'],
+            'query' => ['query', 'query'],
         ];
     }
 

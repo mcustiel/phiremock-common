@@ -75,6 +75,11 @@ class Method
         return new self(MethodsEnum::LINK);
     }
 
+    public static function query(): self
+    {
+        return new self(MethodsEnum::QUERY);
+    }
+
     public function asString(): string
     {
         return $this->method;
