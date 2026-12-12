@@ -130,7 +130,7 @@ class Conditions
 
     public function hasJsonPath(): bool
     {
-        return null !== $this->jsonPath;
+        return null !== $this->jsonPath && !$this->jsonPath->isEmpty();
     }
 
     public function getJsonPath(): ?JsonPathConditionIterator
