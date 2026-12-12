@@ -41,6 +41,10 @@ class Json extends ConditionValue
             throw new \InvalidArgumentException(sprintf('Invalid json: %s. Parsing error: %s', $string, json_last_error_msg()));
         }
 
+        if (!\is_array($decodedJson)) {
+            throw new \InvalidArgumentException(sprintf('Invalid json: %s. Expected a JSON object or array, got %s.', $string, \gettype($decodedJson)));
+        }
+
         return $decodedJson;
     }
 }

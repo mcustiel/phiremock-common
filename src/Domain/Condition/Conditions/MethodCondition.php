@@ -41,9 +41,9 @@ class MethodCondition extends Condition
         $value = $this->getValue()->asString();
 
         return sprintf(
-            '%s => BINARY CONTENTS (%s bytes)',
+            '%s => %s',
             $this->getMatcher()->getName(),
-            \strlen($value)
+            $value
         );
     }
 
