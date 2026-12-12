@@ -22,13 +22,11 @@ namespace Mcustiel\Phiremock\Tests\Unit\Common\Utils\V1;
 use Mcustiel\Phiremock\Common\Utils\ArrayToExpectationConverterLocator;
 use Mcustiel\Phiremock\Common\Utils\ExpectationToArrayConverterLocator;
 use Mcustiel\Phiremock\Factory;
+use PHPUnit\Framework\Attributes\CoversNothing;
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 
-/**
- * @internal
- *
- * @coversNothing
- */
+#[CoversNothing]
 class JsonConvertTest extends TestCase
 {
     private const JSON_CONDITION = '{"request": {"method": "GET", "body": {"isSameJsonObject": "{\"Tomato\":\"Potat\"}"}}, "response": {}}';
@@ -117,7 +115,7 @@ class JsonConvertTest extends TestCase
         $this->expectationToArrayConverterLocator = $factory->createExpectationToArrayConverterLocator();
     }
 
-    /** @dataProvider configProvider */
+    #[DataProvider('configProvider')]
     public function testConvertsConfig(string $config, string $expected): void
     {
         $configArray = json_decode($config, true);
