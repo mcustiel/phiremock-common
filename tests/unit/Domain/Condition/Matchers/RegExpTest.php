@@ -25,4 +25,12 @@ class RegExpTest extends TestCase
 
         self::assertFalse($matcher->matches(['not', 'a', 'string']));
     }
+
+    public function testPregMatchErrorIsNotTreatedAsAMatch(): void
+    {
+        $matcher = new RegExp(new Pattern('/^.*$/u'));
+
+        // \xFF is not valid UTF-8, so preg_match() returns false (a PCRE error).
+        self::assertFalse($matcher->matches("\xFF"));
+    }
 }
