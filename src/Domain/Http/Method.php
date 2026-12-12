@@ -70,6 +70,11 @@ class Method
         return new self(MethodsEnum::HEAD);
     }
 
+    public static function link(): self
+    {
+        return new self(MethodsEnum::LINK);
+    }
+
     public function asString(): string
     {
         return $this->method;
@@ -82,7 +87,6 @@ class Method
 
     private function ensureIsValidHttpMethod(string $method): void
     {
-        var_export('ensurer');
         if (!MethodsEnum::isValid($method)) {
             throw new \InvalidArgumentException(sprintf('Invalid http method: %s', var_export($method, true)));
         }
