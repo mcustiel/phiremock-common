@@ -22,6 +22,12 @@ namespace Mcustiel\Phiremock\Domain\Condition\Matchers;
 use Mcustiel\Phiremock\Domain\Condition\MatchersEnum;
 use Mcustiel\Phiremock\Domain\Condition\StringValue;
 
+/**
+ * Compares two strings case-insensitively.
+ *
+ * This is the matcher behind the public `isSameString` identifier, so
+ * `isSameString` intentionally performs a case-insensitive comparison.
+ */
 class CaseInsensitiveEquals extends Matcher
 {
     public function __construct(StringValue $checkValue)
