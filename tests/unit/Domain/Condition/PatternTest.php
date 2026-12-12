@@ -3,18 +3,14 @@
 namespace Mcustiel\Phiremock\Tests\Unit\Domain\Condition;
 
 use Mcustiel\Phiremock\Domain\Condition\Pattern;
+use PHPUnit\Framework\Attributes\CoversNothing;
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 
-/**
- * @internal
- *
- * @coversNothing
- */
+#[CoversNothing]
 class PatternTest extends TestCase
 {
-    /**
-     * @dataProvider correctPatternDataProvider
-     */
+    #[DataProvider('correctPatternDataProvider')]
     public function testCorrectPattern(string $regex): void
     {
         $this->assertInstanceOf(
@@ -36,9 +32,7 @@ class PatternTest extends TestCase
         ];
     }
 
-    /**
-     * @dataProvider incorrectPatternDataProvider
-     */
+    #[DataProvider('incorrectPatternDataProvider')]
     public function testIncorrectPattern(string $regex): void
     {
         $this->expectException(\InvalidArgumentException::class);
